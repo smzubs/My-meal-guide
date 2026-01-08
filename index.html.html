@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halal Gut-First Living Guide 🌿</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #87a878;
+            --sage-light: #b8d4a8;
+            --sage-pale: #e8f0e4;
+            --cream: #faf8f5;
+            --warm-white: #fffefb;
+            --terracotta: #c4785a;
+            --terracotta-soft: #d4957a;
+            --earth: #6b5b4f;
+            --earth-light: #8b7b6f;
+            --gold: #c9a85c;
+            --gold-light: #e8d9a8;
+            --ocean: #5a8a9a;
+            --ocean-light: #a8c8d4;
+            --blush: #e8d0c8;
+            --shadow: rgba(107, 91, 79, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sage-pale) 50%, var(--blush) 100%);
+            min-height: 100vh;
+            color: var(--earth);
+            line-height: 1.7;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                font-size: 10pt;
+                line-height: 1.4;
+            }
+            .no-print, .nav-tabs, .floating-nav {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                page-break-inside: avoid;
+                margin-bottom: 15px !important;
+            }
+            .section {
+                padding: 10px !important;
+            }
+            @page {
+                size: letter;
+                margin: 0.5in;
+            }
+            h1 { font-size: 18pt !important; }
+            h2 { font-size: 14pt !important; }
+            h3 { font-size: 12pt !important; }
+            .grocery-grid {
+                grid-template-columns: 1fr 1fr !important;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, var(--warm-white) 0%, transparent 100%);
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: var(--sage);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            color: var(--earth-light);
+            font-weight: 500;
+        }
+
+        .header .tagline {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--terracotta);
+            font-style: italic;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 15px;
+            background: var(--warm-white);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px var(--shadow);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: var(--earth-light);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab:hover {
+            background: var(--sage-pale);
+            color: var(--sage);
+        }
+
+        .nav-tab.active {
+            background: var(--sage);
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--warm-white);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px var(--shadow);
+            border: 1px solid rgba(135, 168, 120, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--sage-pale);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+        }
+
+        .card-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--sage);
+        }
+
+        /* Principles Grid */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .principle-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: linear-gradient(135deg, var(--sage-pale) 0%, var(--cream) 100%);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .principle-item .check {
+            color: var(--sage);
+            font-weight: bold;
+        }
+
+        /* Grocery Section */
+        .grocery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .grocery-category {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid var(--sage);
+        }
+
+        .grocery-category.protein { border-left-color: var(--ocean); }
+        .grocery-category.plant { border-left-color: var(--sage); }
+        .grocery-category.veggies { border-left-color: var(--sage-light); }
+        .grocery-category.fruit { border-left-color: var(--terracotta); }
+        .grocery-category.grains { border-left-color: var(--gold); }
+        .grocery-category.nuts { border-left-color: var(--earth); }
+        .grocery-category.fats { border-left-color: var(--gold-light); }
+        .grocery-category.tea { border-left-color: var(--sage); }
+        .grocery-category.fermented { border-left-color: var(--ocean-light); }
+
+        .grocery-category h4 {
+            font-size: 1rem;
+            color: var(--earth);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grocery-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--sage-pale);
+            font-size: 0.9rem;
+        }
+
+        .grocery-item:last-child {
+            border-bottom: none;
+        }
+
+        .grocery-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--sage);
+            cursor: pointer;
+        }
+
+        .grocery-item.checked label {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .grocery-item .note {
+            font-size: 0.75rem;
+            color: var(--earth-light);
+            font-style: italic;
+        }
+
+        /* Daily Schedule */
+        .schedule-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .schedule-timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--sage) 0%, var(--terracotta) 50%, var(--ocean) 100%);
+            border-radius: 2px;
+        }
+
+        .schedule-item {
+            position: relative;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            background: var(--cream);
+            border-radius: 12px;
+            margin-left: 20px;
+        }
+
+        .schedule-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 20px;
+            width: 14px;
+            height: 14px;
+            background: var(--sage);
+            border-radius: 50%;
+            border: 3px solid var(--warm-white);
+        }
+
+        .schedule-time {
+            font-weight: 700;
+            color: var(--sage);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .schedule-content {
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        .schedule-options {
+            margin-top: 10px;
+            padding: 10px;
+            background: var(--sage-pale);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        /* Meal Plan */
+        .week-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .week-tab {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--sage);
+            background: transparent;
+            color: var(--sage);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .week-tab.active, .week-tab:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        .meal-day {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .meal-day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .meal-day-title {
+            font-weight: 700;
+            color: var(--sage);
+            font-size: 1.1rem;
+        }
+
+        .meal-day-badge {
+            padding: 4px 12px;
+            background: var(--sage-pale);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--earth);
+        }
+
+        .meal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .meal-box {
+            padding: 15px;
+            background: var(--warm-white);
+            border-radius: 12px;
+            border-left: 3px solid var(--terracotta);
+        }
+
+        .meal-box.dinner {
+            border-left-color: var(--ocean);
+        }
+
+        .meal-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--earth-light);
+            margin-bottom: 8px;
+        }
+
+        .meal-items {
+            font-size: 0.9rem;
+        }
+
+        .meal-items li {
+            margin-bottom: 4px;
+            list-style: none;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .meal-items li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--sage);
+        }
+
+        /* Tea Schedule */
+        .tea-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .tea-time {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--sage-pale) 0%, var(--cream) 100%);
+            border-radius: 16px;
+        }
+
+        .tea-time-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--earth-light);
+            margin-bottom: 8px;
+        }
+
+        .tea-time-drink {
+            font-weight: 600;
+            color: var(--sage);
+        }
+
+        /* Habits Section */
+        .habits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .habit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: var(--cream);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .habit-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .habit-item input {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--sage);
+        }
+
+        .habit-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--sage-pale) 0%, transparent 100%);
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        .benefit-icon {
+            color: var(--sage);
+        }
+
+        /* Quick Reference Card */
+        .quick-ref {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--ocean) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .quick-ref h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .quick-ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .quick-ref-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+        }
+
+        .quick-ref-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .quick-ref-item .text {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--sage);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(135, 168, 120, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background: var(--earth);
+            transform: translateY(-2px);
+        }
+
+        /* Reset Grocery Button */
+        .reset-btn {
+            padding: 10px 20px;
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: var(--earth);
+        }
+
+        /* Section visibility */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--earth-light);
+            font-size: 0.9rem;
+        }
+
+        .footer .dua {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            color: var(--sage);
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .meal-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-tabs {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌿 Halal Gut-First Living</h1>
+            <p class="subtitle">A Complete Guide for Clean, Conscious Eating</p>
+            <p class="tagline">Eat like a Monk • Think like a Sufi • Live like an Athlete</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs no-print">
+            <button class="nav-tab active" data-section="principles">Principles</button>
+            <button class="nav-tab" data-section="grocery">🛒 Grocery List</button>
+            <button class="nav-tab" data-section="daily">Daily Schedule</button>
+            <button class="nav-tab" data-section="meals">Meal Plan</button>
+            <button class="nav-tab" data-section="teas">Teas & Herbs</button>
+            <button class="nav-tab" data-section="habits">Habits</button>
+        </nav>
+
+        <!-- PRINCIPLES SECTION -->
+        <section id="principles" class="section active">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🌱</span>
+                    <h2 class="card-title">Core Principles</h2>
+                </div>
+                <div class="principles-grid">
+                    <div class="principle-item"><span class="check">✓</span> Halal-only, always</div>
+                    <div class="principle-item"><span class="check">✓</span> Gut-first eating</div>
+                    <div class="principle-item"><span class="check">✓</span> Plant protein dominant</div>
+                    <div class="principle-item"><span class="check">✓</span> Fish + eggs = main animal protein</div>
+                    <div class="principle-item"><span class="check">✓</span> Beef/lamb max 1×/month</div>
+                    <div class="principle-item"><span class="check">✓</span> Avoid chicken (rare emergency only)</div>
+                    <div class="principle-item"><span class="check">✓</span> Same meals every 2 days</div>
+                    <div class="principle-item"><span class="check">✓</span> Rotate foods weekly</div>
+                    <div class="principle-item"><span class="check">✓</span> Stop at 80% full</div>
+                    <div class="principle-item"><span class="check">✓</span> Light dinner → better sleep</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">💪</span>
+                    <h2 class="card-title">Why This Plan Works</h2>
+                </div>
+                <div class="benefits-grid">
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> No industrial chicken</div>
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> No antibiotic meat</div>
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> Plant dominant, clean protein</div>
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> Kidney/liver gentle</div>
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> High omega-3 for brain + eyes</div>
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> Plant protein = longevity</div>
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> Pumpkin + peas = gut + energy</div>
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> Full micronutrient spectrum</div>
+                    <div class="benefit-item"><span class="benefit-icon">✓</span> Budget-friendly + repeatable</div>
+                </div>
+            </div>
+
+            <div class="quick-ref">
+                <h3>🎯 Quick Daily Reminders</h3>
+                <div class="quick-ref-grid">
+                    <div class="quick-ref-item">
+                        <div class="icon">🌅</div>
+                        <div class="text">Warm lemon water at Fajr</div>
+                    </div>
+                    <div class="quick-ref-item">
+                        <div class="icon">🥗</div>
+                        <div class="text">Big meal at Dhuhr</div>
+                    </div>
+                    <div class="quick-ref-item">
+                        <div class="icon">🌙</div>
+                        <div class="text">Light dinner at Maghrib</div>
+                    </div>
+                    <div class="quick-ref-item">
+                        <div class="icon">🚫</div>
+                        <div class="text">No food after Isha</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GROCERY SECTION -->
+        <section id="grocery" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🛒</span>
+                    <h2 class="card-title">Weekly Grocery List</h2>
+                </div>
+                <p style="margin-bottom: 20px; color: var(--earth-light); font-size: 0.9rem;">
+                    Check items as you shop. List resets when you click "Reset List".
+                </p>
+
+                <div class="grocery-grid">
+                    <!-- Protein -->
+                    <div class="grocery-category protein">
+                        <h4>🐟 Protein (buy weekly)</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g1">
+                            <label for="g1">Wild salmon, fresh/frozen <span class="note">(2–3 lbs)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g2">
+                            <label for="g2">Sardines <span class="note">(6–8 cans)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g3">
+                            <label for="g3">Tuna <span class="note">(2–4 cans)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g4">
+                            <label for="g4">Eggs <span class="note">(1–2 dozen)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Plant Proteins -->
+                    <div class="grocery-category plant">
+                        <h4>🌱 Plant Proteins</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g5">
+                            <label for="g5">Lentils (dry)</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g6">
+                            <label for="g6">Chickpeas <span class="note">(dry or canned)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g7">
+                            <label for="g7">Vatana / Dabli Boot <span class="note">(dried peas)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g8">
+                            <label for="g8">Black beans or kidney beans</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g9">
+                            <label for="g9">Firm tofu <span class="note">(2–3 blocks)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g10">
+                            <label for="g10">Tempeh <span class="note">(if halal source)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g11">
+                            <label for="g11">Grass-fed halal beef/lamb <span class="note">(1×/month, 1–2 lbs)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Vegetables -->
+                    <div class="grocery-category veggies">
+                        <h4>🥬 Vegetables</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g12">
+                            <label for="g12">Pumpkin or sweet potato <span class="note">(2–3)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g13">
+                            <label for="g13">Spinach / kale / Swiss chard</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g14">
+                            <label for="g14">Cabbage <span class="note">(lasts 2 weeks)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g15">
+                            <label for="g15">Broccoli or cauliflower</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g16">
+                            <label for="g16">Carrots</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g17">
+                            <label for="g17">Mushrooms <span class="note">(shiitake ideal)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g18">
+                            <label for="g18">Zucchini or squash</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g19">
+                            <label for="g19">Bell pepper <span class="note">(optional)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g20">
+                            <label for="g20">Onions</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g21">
+                            <label for="g21">Garlic</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g22">
+                            <label for="g22">Ginger</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g23">
+                            <label for="g23">Parsley or cilantro</label>
+                        </div>
+                    </div>
+
+                    <!-- Fruit -->
+                    <div class="grocery-category fruit">
+                        <h4>🍎 Fruit (3–4 types/week)</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g24">
+                            <label for="g24">Apples</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g25">
+                            <label for="g25">Bananas</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g26">
+                            <label for="g26">Blueberries <span class="note">(frozen OK)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g27">
+                            <label for="g27">Oranges or grapefruits</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g28">
+                            <label for="g28">Pineapple or cherries</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g29">
+                            <label for="g29">Pomegranate <span class="note">(when available)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Grains -->
+                    <div class="grocery-category grains">
+                        <h4>🌾 Grains & Carbs</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g30">
+                            <label for="g30">Brown rice</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g31">
+                            <label for="g31">Quinoa</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g32">
+                            <label for="g32">Barley</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g33">
+                            <label for="g33">Steel-cut oats</label>
+                        </div>
+                    </div>
+
+                    <!-- Nuts & Seeds -->
+                    <div class="grocery-category nuts">
+                        <h4>🥜 Nuts & Seeds</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g34">
+                            <label for="g34">Walnuts</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g35">
+                            <label for="g35">Almonds <span class="note">(optional)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g36">
+                            <label for="g36">Chia seeds</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g37">
+                            <label for="g37">Flaxseed (ground)</label>
+                        </div>
+                    </div>
+
+                    <!-- Healthy Fats -->
+                    <div class="grocery-category fats">
+                        <h4>🧈 Healthy Fats</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g38">
+                            <label for="g38">Extra virgin olive oil</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g39">
+                            <label for="g39">Ghee or butter <span class="note">(optional)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g40">
+                            <label for="g40">Avocado <span class="note">(1–2/week)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Tea & Healing -->
+                    <div class="grocery-category tea">
+                        <h4>🍵 Tea & Healing Items</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g41">
+                            <label for="g41">Green tea</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g42">
+                            <label for="g42">Ginger root tea</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g43">
+                            <label for="g43">Peppermint tea</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g44">
+                            <label for="g44">Dandelion root tea</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g45">
+                            <label for="g45">Turmeric powder</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g46">
+                            <label for="g46">Black pepper</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g47">
+                            <label for="g47">Black seed (Nigella Sativa)</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g48">
+                            <label for="g48">Honey (raw preferred)</label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g49">
+                            <label for="g49">Goji berries <span class="note">(optional)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Fermented & Broth -->
+                    <div class="grocery-category fermented">
+                        <h4>🥣 Fermented & Broth</h4>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g50">
+                            <label for="g50">Yogurt or kefir <span class="note">(halal, low sugar)</span></label>
+                        </div>
+                        <div class="grocery-item">
+                            <input type="checkbox" id="g51">
+                            <label for="g51">Bone broth or vegetable broth</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="reset-btn no-print" onclick="resetGroceryList()">🔄 Reset Grocery List</button>
+            </div>
+        </section>
+
+        <!-- DAILY SCHEDULE SECTION -->
+        <section id="daily" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🕐</span>
+                    <h2 class="card-title">Daily Schedule</h2>
+                </div>
+
+                <div class="schedule-timeline">
+                    <div class="schedule-item">
+                        <div class="schedule-time">🌅 Fajr (Upon Waking)</div>
+                        <div class="schedule-content">
+                            <ul class="meal-items">
+                                <li>Warm lemon water</li>
+                                <li>½ tsp black seed</li>
+                                <li>1 tbsp chia seeds in water</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="schedule-time">🌤️ Breakfast</div>
+                        <div class="schedule-content">
+                            <strong>Choose ONE:</strong>
+                            <div class="schedule-options">
+                                <p>• Bone broth + fruit</p>
+                                <p>• Oats + chia + flax + berries</p>
+                                <p>• Skip breakfast (monk fasting)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="schedule-time">☀️ Dhuhr — MAIN MEAL</div>
+                        <div class="schedule-content">
+                            <p><strong>Large plate:</strong> Vegetables + Protein + Whole grain</p>
+                            <p style="color: var(--terracotta); font-size: 0.85rem; margin-top: 8px;">
+                                This is your biggest meal of the day!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="schedule-time">🍃 Asr — Snack</div>
+                        <div class="schedule-content">
+                            <p>Fruit + nuts</p>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="schedule-time">🌙 Maghrib — Light Dinner</div>
+                        <div class="schedule-content">
+                            <p>Soup or steamed veggies + tofu/egg/peas</p>
+                            <p style="color: var(--ocean); font-size: 0.85rem; margin-top: 8px;">
+                                Keep it light for better sleep & digestion
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="schedule-time">🌌 After Isha</div>
+                        <div class="schedule-content">
+                            <p><strong>No food</strong> — Herbal tea only</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEAL PLAN SECTION -->
+        <section id="meals" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🍱</span>
+                    <h2 class="card-title">2-Week Rotation Meal Plan</h2>
+                </div>
+                <p style="margin-bottom: 20px; color: var(--earth-light); font-size: 0.9rem;">
+                    Repeat this cycle twice = 1 month. Same meal every 2 days for simplicity.
+                </p>
+
+                <div class="week-tabs no-print">
+                    <button class="week-tab active" onclick="showWeek(1)">Week 1</button>
+                    <button class="week-tab" onclick="showWeek(2)">Week 2</button>
+                </div>
+
+                <!-- Week 1 -->
+                <div id="week1" class="week-content">
+                    <div class="meal-day">
+                        <div class="meal-day-header">
+                            <span class="meal-day-title">Days 1–2</span>
+                            <span class="meal-day-badge">Salmon Focus</span>
+                        </div>
+                        <div class="meal-grid">
+                            <div class="meal-box">
+                                <div class="meal-label">🍽️ Lunch</div>
+                                <ul class="meal-items">
+                                    <li>Salmon</li>
+                                    <li>Broccoli</li>
+                                    <li>Quinoa</li>
+                                    <li>Olive oil drizzle</li>
+                                </ul>
+                            </div>
+                            <div class="meal-box dinner">
+                                <div class="meal-label">🥣 Dinner</div>
+                                <ul class="meal-items">
+                                    <li>Vegetable soup</li>
+                                    <li>Boiled egg</li>
+                                    <li>Ginger tea</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-day">
+                        <div class="meal-day-header">
+                            <span class="meal-day-title">Days 3–4</span>
+                            <span class="meal-day-badge">Lentil Focus</span>
+                        </div>
+                        <div class="meal-grid">
+                            <div class="meal-box">
+                                <div class="meal-label">🍽️ Lunch</div>
+                                <ul class="meal-items">
+                                    <li>Lentil + Vatana stew</li>
+                                    <li>Onion, garlic, ginger</li>
+                                    <li>Turmeric + black pepper</li>
+                                    <li>Cabbage + carrot</li>
+                                </ul>
+                            </div>
+                            <div class="meal-box dinner">
+                                <div class="meal-label">🥣 Dinner</div>
+                                <ul class="meal-items">
+                                    <li>Kefir / Yogurt</li>
+                                    <li>Fruit + walnuts</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-day">
+                        <div class="meal-day-header">
+                            <span class="meal-day-title">Days 5–6</span>
+                            <span class="meal-day-badge">Tofu/Mushroom Focus</span>
+                        </div>
+                        <div class="meal-grid">
+                            <div class="meal-box">
+                                <div class="meal-label">🍽️ Lunch</div>
+                                <ul class="meal-items">
+                                    <li>Tofu + mushroom stir fry</li>
+                                    <li>Kale or Swiss chard</li>
+                                    <li>Barley</li>
+                                    <li><em style="color: var(--terracotta);">OR beef/lamb (1×/month only)</em></li>
+                                </ul>
+                            </div>
+                            <div class="meal-box dinner">
+                                <div class="meal-label">🥣 Dinner</div>
+                                <ul class="meal-items">
+                                    <li>Bone broth</li>
+                                    <li>Cooked greens</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-day">
+                        <div class="meal-day-header">
+                            <span class="meal-day-title">Day 7</span>
+                            <span class="meal-day-badge">Clean Out Day</span>
+                        </div>
+                        <div class="meal-grid">
+                            <div class="meal-box">
+                                <div class="meal-label">🍽️ Lunch</div>
+                                <ul class="meal-items">
+                                    <li>Sardines + brown rice</li>
+                                    <li>Pumpkin or sweet potato</li>
+                                    <li>Spinach</li>
+                                </ul>
+                            </div>
+                            <div class="meal-box dinner">
+                                <div class="meal-label">🥣 Dinner</div>
+                                <ul class="meal-items">
+                                    <li>Leftovers</li>
+                                    <li>Tea + fruit if light hungry</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Week 2 -->
+                <div id="week2" class="week-content" style="display: none;">
+                    <div class="meal-day">
+                        <div class="meal-day-header">
+                            <span class="meal-day-title">Days 8–9</span>
+                            <span class="meal-day-badge">Sardine Focus</span>
+                        </div>
+                        <div class="meal-grid">
+                            <div class="meal-box">
+                                <div class="meal-label">🍽️ Lunch</div>
+                                <ul class="meal-items">
+                                    <li>Sardines</li>
+                                    <li>Spinach</li>
+                                    <li>Roasted pumpkin</li>
+                                </ul>
+                            </div>
+                            <div class="meal-box dinner">
+                                <div class="meal-label">🥣 Dinner</div>
+                                <ul class="meal-items">
+                                    <li>Lentil soup</li>
+                                    <li>Ginger + turmeric</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-day">
+                        <div class="meal-day-header">
+                            <span class="meal-day-title">Days 10–11</span>
+                            <span class="meal-day-badge">Tofu Focus</span>
+                        </div>
+                        <div class="meal-grid">
+                            <div class="meal-box">
+                                <div class="meal-label">🍽️ Lunch</div>
+                                <ul class="meal-items">
+                                    <li>Tofu + mushrooms</li>
+                                    <li>Broccoli or cauliflower</li>
+                                    <li>Brown rice</li>
+                                </ul>
+                            </div>
+                            <div class="meal-box dinner">
+                                <div class="meal-label">🥣 Dinner</div>
+                                <ul class="meal-items">
+                                    <li>Kefir or yogurt</li>
+                                    <li>Nuts + berries</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-day">
+                        <div class="meal-day-header">
+                            <span class="meal-day-title">Days 12–13</span>
+                            <span class="meal-day-badge">Salmon Focus</span>
+                        </div>
+                        <div class="meal-grid">
+                            <div class="meal-box">
+                                <div class="meal-label">🍽️ Lunch</div>
+                                <ul class="meal-items">
+                                    <li>Baked salmon</li>
+                                    <li>Roasted carrots + cabbage</li>
+                                    <li>Quinoa or barley</li>
+                                </ul>
+                            </div>
+                            <div class="meal-box dinner">
+                                <div class="meal-label">🥣 Dinner</div>
+                                <ul class="meal-items">
+                                    <li>Vegetable broth</li>
+                                    <li>Boiled egg</li>
+                                    <li>Peppermint tea</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-day">
+                        <div class="meal-day-header">
+                            <span class="meal-day-title">Day 14</span>
+                            <span class="meal-day-badge">Reset Day</span>
+                        </div>
+                        <div class="meal-grid">
+                            <div class="meal-box">
+                                <div class="meal-label">🍽️ Simple Meals</div>
+                                <ul class="meal-items">
+                                    <li>Egg + spinach</li>
+                                    <li>Fruit-heavy</li>
+                                    <li>No heavy grains</li>
+                                    <li>Gentle digestion</li>
+                                </ul>
+                            </div>
+                            <div class="meal-box dinner">
+                                <div class="meal-label">🥣 Dinner</div>
+                                <ul class="meal-items">
+                                    <li>Very light — soup or broth</li>
+                                    <li>Herbal tea</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEAS & HERBS SECTION -->
+        <section id="teas" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🍵</span>
+                    <h2 class="card-title">Tea & Drink Timing</h2>
+                </div>
+
+                <div class="tea-grid">
+                    <div class="tea-time">
+                        <div class="tea-time-label">🌅 Morning</div>
+                        <div class="tea-time-drink">Green tea or 1 coffee<br><small>(no sugar)</small></div>
+                    </div>
+                    <div class="tea-time">
+                        <div class="tea-time-label">☀️ Midday</div>
+                        <div class="tea-time-drink">Peppermint or ginger tea</div>
+                    </div>
+                    <div class="tea-time">
+                        <div class="tea-time-label">🌙 Evening</div>
+                        <div class="tea-time-drink">Dandelion tea or<br>turmeric milk</div>
+                    </div>
+                    <div class="tea-time">
+                        <div class="tea-time-label">🌌 Night</div>
+                        <div class="tea-time-drink">Warm water only</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🌿</span>
+                    <h2 class="card-title">Herbs & Longevity Additions</h2>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div style="background: var(--sage-pale); padding: 20px; border-radius: 16px;">
+                        <h4 style="color: var(--sage); margin-bottom: 12px;">📅 Daily</h4>
+                        <ul class="meal-items">
+                            <li>Black seed (½ tsp)</li>
+                            <li>Ginger</li>
+                            <li>Garlic</li>
+                            <li>Turmeric + black pepper</li>
+                            <li>Olive oil</li>
+                        </ul>
+                    </div>
+                    <div style="background: var(--blush); padding: 20px; border-radius: 16px;">
+                        <h4 style="color: var(--terracotta); margin-bottom: 12px;">📆 Weekly</h4>
+                        <ul class="meal-items">
+                            <li>Probiotic kefir/yogurt (3–5×)</li>
+                            <li>Bone broth (2–3×)</li>
+                            <li>Goji berry tea (1–2×)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HABITS SECTION -->
+        <section id="habits" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🧘</span>
+                    <h2 class="card-title">Shaolin + Sufi Habits</h2>
+                </div>
+                <p style="margin-bottom: 20px; color: var(--earth-light);">
+                    Daily habits for longevity. Check off as you complete them today.
+                </p>
+
+                <div class="habits-grid">
+                    <label class="habit-item">
+                        <input type="checkbox">
+                        <span class="habit-text">Eat slowly, chew 25+ times</span>
+                    </label>
+                    <label class="habit-item">
+                        <input type="checkbox">
+                        <span class="habit-text">Stop at 80% full</span>
+                    </label>
+                    <label class="habit-item">
+                        <input type="checkbox">
+                        <span class="habit-text">Walk 10 min after meals</span>
+                    </label>
+                    <label class="habit-item">
+                        <input type="checkbox">
+                        <span class="habit-text">Stretch or tai chi daily</span>
+                    </label>
+                    <label class="habit-item">
+                        <input type="checkbox">
+                        <span class="habit-text">Breathwork or dhikr daily</span>
+                    </label>
+                    <label class="habit-item">
+                        <input type="checkbox">
+                        <span class="habit-text">Sleep by 10:00 PM</span>
+                    </label>
+                    <label class="habit-item">
+                        <input type="checkbox">
+                        <span class="habit-text">14–16hr fast (Mon/Thu sunnah)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="quick-ref" style="background: linear-gradient(135deg, var(--terracotta) 0%, var(--gold) 100%);">
+                <h3>🌟 Your Identity Now</h3>
+                <div class="quick-ref-grid">
+                    <div class="quick-ref-item">
+                        <div class="icon">🧘</div>
+                        <div class="text">Eating like a Monk</div>
+                    </div>
+                    <div class="quick-ref-item">
+                        <div class="icon">📿</div>
+                        <div class="text">Living like a Sufi</div>
+                    </div>
+                    <div class="quick-ref-item">
+                        <div class="icon">💪</div>
+                        <div class="text">Training like an Athlete</div>
+                    </div>
+                    <div class="quick-ref-item">
+                        <div class="icon">🔬</div>
+                        <div class="text">Thinking like a Scientist</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="dua">بِسْمِ اللهِ — In the name of Allah 🤲</p>
+            <p>Protecting every organ for decades to come, Insha'Allah</p>
+        </footer>
+    </div>
+
+    <!-- Print Button -->
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print Guide</button>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                this.classList.add('active');
+                document.getElementById(this.dataset.section).classList.add('active');
+            });
+        });
+
+        // Week Tabs
+        function showWeek(week) {
+            document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.week-content').forEach(w => w.style.display = 'none');
+            
+            event.target.classList.add('active');
+            document.getElementById('week' + week).style.display = 'block';
+        }
+
+        // Grocery List - Save to localStorage
+        function saveGroceryState() {
+            const checkboxes = document.querySelectorAll('.grocery-item input[type="checkbox"]');
+            const state = {};
+            checkboxes.forEach(cb => {
+                state[cb.id] = cb.checked;
+            });
+            localStorage.setItem('groceryList', JSON.stringify(state));
+        }
+
+        function loadGroceryState() {
+            const saved = localStorage.getItem('groceryList');
+            if (saved) {
+                const state = JSON.parse(saved);
+                Object.keys(state).forEach(id => {
+                    const cb = document.getElementById(id);
+                    if (cb) {
+                        cb.checked = state[id];
+                        updateItemStyle(cb);
+                    }
+                });
+            }
+        }
+
+        function updateItemStyle(checkbox) {
+            const item = checkbox.closest('.grocery-item');
+            if (checkbox.checked) {
+                item.classList.add('checked');
+            } else {
+                item.classList.remove('checked');
+            }
+        }
+
+        function resetGroceryList() {
+            if (confirm('Reset all grocery items? This will uncheck everything.')) {
+                document.querySelectorAll('.grocery-item input[type="checkbox"]').forEach(cb => {
+                    cb.checked = false;
+                    updateItemStyle(cb);
+                });
+                localStorage.removeItem('groceryList');
+            }
+        }
+
+        // Event listeners for grocery items
+        document.querySelectorAll('.grocery-item input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', function() {
+                updateItemStyle(this);
+                saveGroceryState();
+            });
+        });
+
+        // Load saved state on page load
+        loadGroceryState();
+
+        // For print: show all sections
+        window.addEventListener('beforeprint', function() {
+            document.querySelectorAll('.section').forEach(s => {
+                s.classList.add('active');
+                s.style.display = 'block';
+            });
+            document.getElementById('week1').style.display = 'block';
+            document.getElementById('week2').style.display = 'block';
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.querySelectorAll('.section').forEach(s => {
+                if (!s.querySelector('.nav-tab.active')) {
+                    s.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
